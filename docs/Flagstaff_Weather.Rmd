@@ -1,0 +1,27 @@
+---
+title: "Flagstaff_Weather"
+author: "Caleb Metz"
+date: "12/4/2026"
+output: html_document
+---
+
+This RMarkdown file will use the weather data to create a graph
+of weather phenomena over time in Flagstaff, AZ.
+
+```{r}
+library(Metz445Package)
+library(ggplot2)
+data("Flagstaff_Weather")
+
+#create a graph of weather phenomena over time
+ggplot(Flagstaff_Weather, aes(x = DATE)) +
+  geom_line(aes(y = PRCP, color = "Precipitation")) +
+  geom_line(aes(y = SNOW, color = "Snowfall")) +
+  geom_line(aes(y = TMAX, color = "Max Temperature")) +
+  labs(title = "Weather Phenomena in Flagstaff, AZ",
+       x = "Date",
+       y = "Value",
+       color = "Legend") +
+  theme_minimal()
+```
+
